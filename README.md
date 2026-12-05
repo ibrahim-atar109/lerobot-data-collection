@@ -13,6 +13,18 @@ Each camera records four streams:
 
 The extension adds these streams to LeRobot observations and dataset metadata. It does not provide hardware synchronization between cameras or record IMU measurements and camera calibration parameters.
 
+It also lets LeRobot's OpenCV camera read a **network stream**, such as a Raspberry Pi camera served over RTSP (`rtsp://feet.local:8554/cam`). The `.local` name is looked up each time the camera opens, so a Pi that comes back with a new address after a power cut still works. Frames are resized to the requested width and height, then rotated.
+
+## Quick start for collecting demos
+
+For the current rig (overhead RealSense D435 + wrist Pi camera), use the PowerShell scripts in `scripts/` instead of the long commands below. After installing:
+
+1. Copy `scripts\config.example.ps1` to `scripts\config.ps1` and fill in your ports, camera serial and folders.
+2. `.\check_setup.ps1` checks both arms and both cameras without moving anything.
+3. `.\record.ps1 -Name <dataset name> -Episodes 12` records; `.\check_dataset.ps1 -Name <dataset name>` checks the result.
+
+[docs/COLLECTING.md](docs/COLLECTING.md) covers what to record, how to drive, the recording keys and troubleshooting.
+
 ## Installation
 
 Requirements: Git, Conda, Python 3.12, a calibrated SO-101 leader/follower pair, and two supported RealSense cameras.
@@ -78,18 +90,21 @@ Run in the configured environment:
 
 ```bat
 python lerobot-data-collection/tests/test_eight_stream_capture.py
+python lerobot-data-collection/tests/test_network_camera.py
 ```
 
-The tests cover SDK stream configuration, follower observations, grayscale IR encoding, and dataset save/reload. They use synthetic data and do not connect to hardware.
+The tests cover SDK stream configuration, follower observations, grayscale IR encoding, dataset save/reload, and network-stream URLs, name lookup, resizing and rotation. They use synthetic data and do not connect to hardware.
 
 ## Source files
 
-`overrides/` mirrors the paths of the four modified LeRobot files:
+`overrides/` mirrors the paths of the six modified LeRobot files:
 
 - `camera_realsense.py`: stream configuration, acquisition, and frame buffers.
 - `configuration_realsense.py`: left/right IR configuration flags.
 - `so_follower.py`: camera observation integration.
 - `feature_utils.py`: image feature metadata.
+- `camera_opencv.py`: network streams (RTSP): `.local` name lookup, resize to the requested size, then rotate.
+- `configuration_opencv.py`: keeps stream URLs as text when passed on the command line.
 
 `manifest.json` contains the upstream commit and file checksums. Install the overrides into LeRobot using `install.py`; this repository is not an independently installable LeRobot package.
 

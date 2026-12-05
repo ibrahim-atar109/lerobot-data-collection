@@ -6,3 +6,7 @@ __pycache__/
 datasets/
 outputs/
 cache/
+
+# Per-computer settings and outputs
+scripts/config.ps1
+scripts/check_setup.jpg

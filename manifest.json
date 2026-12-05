@@ -2,6 +2,14 @@
   "upstream": "https://github.com/huggingface/lerobot.git",
   "base_commit": "eb7a54c6ff4983fc86075442bf4fa61503e7b5d1",
   "files": {
+    "src/lerobot/cameras/opencv/camera_opencv.py": {
+      "base_sha256": "cc46f74788f16b907388c9924032cf5fea434ec17b366d01ec9867be735fc6f3",
+      "modified_sha256": "4616965fda3e90cd15c6cd252e6f1235809349842774c79b4979b1f6f2a4d1f0"
+    },
+    "src/lerobot/cameras/opencv/configuration_opencv.py": {
+      "base_sha256": "2cedce42433f44333b12e21af71efb9efb52e88df7589a5363fb9a632d264dfe",
+      "modified_sha256": "c9607ed10ad3e77c826779681bb409ad25a56f6a4e89b7e0d725fdfd58d04991"
+    },
     "src/lerobot/cameras/realsense/camera_realsense.py": {
       "base_sha256": "3272f128e15b67f27f86a92cb812175a674c490391a908acc8cbc61954aff731",
       "modified_sha256": "0d2550676e550513a4de315f3820b6267f63e187827180719c67108bfe5a6937"
