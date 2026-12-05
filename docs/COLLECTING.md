@@ -5,8 +5,8 @@ How to record good teleoperated demos with the scripts in `scripts/`. The goal i
 ## Setup on a new computer (once)
 
 1. Install LeRobot with these overrides (see the main README).
-2. Copy `scripts\config.example.ps1` to `scripts\config.ps1` and edit it: Python path, COM ports, calibration names and folder, overhead camera serial, wrist camera URL, and where datasets go. `config.ps1` stays on your computer; it is not committed.
-3. Put both arms' calibration files (`<id>.json`) in the calibration folder you set. If the arms are already calibrated on another computer, copy those files rather than recalibrating.
+2. Copy `scripts\config.example.ps1` to `scripts\config.ps1` and edit it: Python path, COM ports, overhead camera serial, wrist camera URL, and where datasets go. `config.ps1` stays on your computer; it is not committed.
+3. **Don't recalibrate.** The team arms' calibration is committed in `calibration\`, and the scripts use it by default. `check_setup.ps1` confirms the motors match it. If you do recalibrate, follow `calibration\README.md` and commit the new file.
 4. If the Pi cameras are on a separate network switch, plug it into this computer. If Tailscale or another VPN is on and the camera can't be found, turn it off.
 
 Run everything from the `scripts` folder: `cd` into it first (for example `cd C:\path\to\lerobot-data-collection\scripts`). From any other folder, `.\record.ps1` reports that the file "does not exist"; use the full path instead. If Windows refuses to run scripts, put `powershell -ExecutionPolicy Bypass -File` in front, for example `powershell -ExecutionPolicy Bypass -File .\check_setup.ps1`. This works from Command Prompt too.

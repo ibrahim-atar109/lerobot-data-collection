@@ -9,7 +9,8 @@ $Python = "python"
 $FollowerPort = "COM10"   # 12 V arm with the cameras
 $LeaderPort   = "COM11"   # 5 V arm you hold
 
-# Calibration names and folder. The folder holds <id>.json for each arm.
+# Calibration names and folder. The default is the repo's calibration\ folder, which holds the
+# team arms' committed calibration (<id>.json per arm). Leave it unless you use different arms.
 $FollowerId = "my_awesome_follower_arm"
 $LeaderId   = "my_awesome_leader_arm"
 $CalibrationDir = "$PSScriptRoot\..\calibration"
