@@ -9,7 +9,7 @@ How to record good teleoperated demos with the scripts in `scripts/`. The goal i
 3. Put both arms' calibration files (`<id>.json`) in the calibration folder you set. If the arms are already calibrated on another computer, copy those files rather than recalibrating.
 4. If the Pi cameras are on a separate network switch, plug it into this computer. If Tailscale or another VPN is on and the camera can't be found, turn it off.
 
-Run everything from PowerShell in the `scripts` folder. If PowerShell refuses to run scripts, put `powershell -ExecutionPolicy Bypass -File` in front, for example `powershell -ExecutionPolicy Bypass -File .\check_setup.ps1`.
+Run everything from the `scripts` folder: `cd` into it first (for example `cd C:\path	o\lerobot-data-collection\scripts`). From any other folder, `.ecord.ps1` reports that the file "does not exist"; use the full path instead. If Windows refuses to run scripts, put `powershell -ExecutionPolicy Bypass -File` in front, for example `powershell -ExecutionPolicy Bypass -File .\check_setup.ps1`. This works from Command Prompt too.
 
 ## Before each session
 
@@ -127,3 +127,5 @@ Note the numbers of bad demos for whoever trains. They can be removed later with
 | "There is no status packet" | Power off, reseat that motor's cables, retry |
 | "running slower than target FPS" repeatedly | Close other programs; try without `-Show` |
 | COM port not found | Check Device Manager and `config.ps1` |
+| "The argument '.ecord.ps1' ... does not exist" | You're not in the `scripts` folder. `cd` into it, or give the full path to the script |
+| The follower's wrist or base sits turned relative to the leader | The calibration middle pose didn't match. With both arms in the same pose, `check_setup.ps1` shows the difference per joint; recalibrate that arm with the other arm's pose copied exactly (`arm_live.ps1` helps) |
