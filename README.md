@@ -17,11 +17,14 @@ It also lets LeRobot's OpenCV camera read a **network stream**, such as a Raspbe
 
 ## Quick start for collecting demos
 
-For the current rig (overhead RealSense D435 + wrist Pi camera), use the PowerShell scripts in `scripts/` instead of the long commands below. After installing:
+For the current rig (overhead RealSense D435 + wrist Pi camera), use the PowerShell scripts in `scripts/` instead of the long commands below. After installing (or updating, see below), from the `scripts` folder:
 
-1. Copy `scripts\config.example.ps1` to `scripts\config.ps1` and fill in your ports, camera serial and folders.
-2. `.\check_setup.ps1` checks both arms and both cameras without moving anything.
-3. `.\record.ps1 -Name <dataset name> -Episodes 12` records; `.\check_dataset.ps1 -Name <dataset name>` checks the result.
+1. Copy `scripts\config.example.ps1` to `scripts\config.ps1` and fill in your Python, arm COM ports and dataset folder. The arms' calibration is already in `calibration\`.
+2. Plug in the camera network switch, wait a minute for the Pi to boot, and turn off Tailscale or any VPN.
+3. `.\check_setup.ps1` checks both arms and both cameras without moving anything. It should end with ALL GOOD.
+4. `.\record.ps1 -Name <dataset name> -Episodes 12` records; `.\check_dataset.ps1 -Name <dataset name>` checks the result.
+
+If Windows refuses to run the scripts, put `powershell -ExecutionPolicy Bypass -File` in front, for example `powershell -ExecutionPolicy Bypass -File .\check_setup.ps1`.
 
 [docs/COLLECTING.md](docs/COLLECTING.md) covers what to record, how to drive, the recording keys and troubleshooting.
 
@@ -43,6 +46,22 @@ python -m pip install -e "./lerobot-runtime[feetech,intelrealsense]"
 ```
 
 The overrides require the LeRobot commit shown above. The installer checks file hashes, refuses to overwrite unexpected modifications, and backs up original files under `lerobot-runtime/.eight-streams-backup`. To restore them, copy the backed-up files to their matching paths in the runtime checkout.
+
+### Updating an existing install
+
+If this repository is already installed, pull the new files and run the installer again. Files already installed are skipped; new ones (such as the Pi camera support) are added. In Anaconda Prompt, with the environment active, from the folder holding both repositories:
+
+```bat
+git -C lerobot-data-collection pull
+python lerobot-data-collection/install.py lerobot-runtime --check
+python lerobot-data-collection/install.py lerobot-runtime
+```
+
+Until the `pi-wrist-camera-collection` branch is merged into main, get it with `git -C lerobot-data-collection fetch` and `git -C lerobot-data-collection switch pi-wrist-camera-collection` instead of `pull`.
+
+`--check` should report the new files as ones that "would be installed". If it says "Refusing to overwrite unexpected local changes", that LeRobot file was edited by hand: keep a copy of it, restore the original, and run the installer again. No reinstall with pip is needed; the runtime is installed in editable mode.
+
+Then continue with the quick start above. On a new computer, the arm COM ports are usually the only settings in `config.ps1` that differ: check them in Device Manager.
 
 ## Configuration
 
